@@ -1,5 +1,5 @@
 
-import { Hono } from 'hono'
+import { Hono, Context } from 'hono'
 import { cors } from 'hono/cors'
 import { logger } from 'hono/logger'
 
@@ -12,17 +12,17 @@ app.use('*', cors())
 const api = app.basePath('/api')
 
 
-app.get('/', (c) => {
+
+app.get('/', (c: Context) => {
   return c.text('Hello Hono!')
 })
 
 
-api.get('/hello', (c) => {
+api.get('/hello', (c: Context) => {
   return c.json({ message: 'Hello from the API!' })
 })
 
-api.get('/users', async (c) => {
-  return await userController.getAllUsers(c);
-});
+
+api.get('/users', userController.getAllUsers)
 
 export default app

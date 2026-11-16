@@ -4,7 +4,7 @@
   "target": "postgres",
   "profileHash": "3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2",
   "roots": {
-    "User": {
+    "users": {
       "model": "User",
       "namespace": "public"
     }
@@ -51,7 +51,7 @@
                 }
               },
               "namespaceId": "public",
-              "table": "User"
+              "table": "users"
             }
           }
         }
@@ -63,7 +63,7 @@
       "public": {
         "entries": {
           "table": {
-            "User": {
+            "users": {
               "columns": {
                 "email": {
                   "codecId": "pg/text@1",
@@ -106,7 +106,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "a62d15a094e80be7b342d75e0538935972b9699c76dabb5339940dd50d17a889"
+    "storageHash": "9bf8aeae06a5973ab4d772c6d18173111325cd62f4b6357ac9d97edb7a879928"
   },
   "capabilities": {
     "postgres": {
