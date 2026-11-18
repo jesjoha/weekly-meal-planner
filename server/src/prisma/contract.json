@@ -4,6 +4,10 @@
   "target": "postgres",
   "profileHash": "3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2",
   "roots": {
+    "ingredients": {
+      "model": "Ingredient",
+      "namespace": "public"
+    },
     "meal_plans": {
       "model": "MealPlan",
       "namespace": "public"
@@ -21,6 +25,47 @@
     "namespaces": {
       "public": {
         "models": {
+          "Ingredient": {
+            "fields": {
+              "category": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "name": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {},
+            "storage": {
+              "fields": {
+                "category": {
+                  "column": "category"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "name": {
+                  "column": "name"
+                }
+              },
+              "namespaceId": "public",
+              "table": "ingredients"
+            }
+          },
           "MealPlan": {
             "fields": {
               "id": {
@@ -166,6 +211,43 @@
       "public": {
         "entries": {
           "table": {
+            "ingredients": {
+              "columns": {
+                "category": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "name": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "name"
+                  ]
+                }
+              ]
+            },
             "meal_plans": {
               "columns": {
                 "id": {
@@ -299,7 +381,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "81897d24efebb3b46d0c72c427774650aaa23c841bb6e1a4c51ce4e1c3454eeb"
+    "storageHash": "a55df8ca39f77cad2edba25dd4163cc777609571294605a1061c156ab8368c78"
   },
   "capabilities": {
     "postgres": {

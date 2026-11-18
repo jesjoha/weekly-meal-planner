@@ -23,7 +23,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'81897d24efebb3b46d0c72c427774650aaa23c841bb6e1a4c51ce4e1c3454eeb'>;
+  StorageHashBase<'a55df8ca39f77cad2edba25dd4163cc777609571294605a1061c156ab8368c78'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
@@ -308,6 +308,12 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 >;
 
 export namespace Models {
+  export type public_Ingredient = {
+    category: FieldOutputTypes['public']['Ingredient']['category'];
+    id: FieldOutputTypes['public']['Ingredient']['id'];
+    name: FieldOutputTypes['public']['Ingredient']['name'];
+    readonly [RelationKeys]?: never;
+  };
   export type public_MealPlan = {
     id: FieldOutputTypes['public']['MealPlan']['id'];
     weekStart: FieldOutputTypes['public']['MealPlan']['weekStart'];
@@ -331,6 +337,7 @@ export namespace Models {
 
 export declare const models: {
   public: {
+    Ingredient: Models.public_Ingredient;
     MealPlan: Models.public_MealPlan;
     Recipe: Models.public_Recipe;
     User: Models.public_User;
@@ -355,6 +362,36 @@ type ContractBase = Omit<
         readonly kind: 'postgres-schema';
         readonly entries: {
           readonly table: {
+            readonly ingredients: {
+              columns: {
+                readonly category: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'autoincrement()';
+                  };
+                  readonly many: false;
+                };
+                readonly name: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['name'] }];
+              indexes: readonly [];
+              foreignKeys: readonly [];
+            };
             readonly meal_plans: {
               columns: {
                 readonly id: {
@@ -471,6 +508,10 @@ type ContractBase = Omit<
   readonly target: 'postgres';
   readonly targetFamily: 'sql';
   readonly roots: {
+    readonly ingredients: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'Ingredient';
+    };
     readonly meal_plans: { readonly namespace: 'public' & NamespaceId; readonly model: 'MealPlan' };
     readonly recipes: { readonly namespace: 'public' & NamespaceId; readonly model: 'Recipe' };
     readonly users: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
@@ -479,6 +520,32 @@ type ContractBase = Omit<
     readonly namespaces: {
       readonly public: {
         readonly models: {
+          readonly Ingredient: {
+            readonly fields: {
+              readonly category: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly name: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: Record<string, never>;
+            readonly storage: {
+              readonly table: 'ingredients';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly category: { readonly column: 'category' };
+                readonly id: { readonly column: 'id' };
+                readonly name: { readonly column: 'name' };
+              };
+            };
+          };
           readonly MealPlan: {
             readonly fields: {
               readonly id: {
