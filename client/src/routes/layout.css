@@ -9,3 +9,11 @@
   @apply card flex-row p-4 m-10 rounded-lg shadow-md;
   @apply bg-amber-400
 }
+
+.header-content {
+  @apply bg-gray-800 text-white p-4;
+  @apply flex mx-auto items-center justify-center;
+}
+h1 {
+  @apply text-3xl font-bold;
+}

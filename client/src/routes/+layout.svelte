@@ -3,9 +3,12 @@
 	import favicon from '#lib/assets/favicon.svg';
 	import type { LayoutProps } from './$types';
 
+	import Header from '#lib/components/layout/Header.svelte';
+
 	let { children }: LayoutProps = $props();
 </script>
 
+<Header />
 <svelte:head>
 	<link rel="icon" href={favicon} />
 </svelte:head>
