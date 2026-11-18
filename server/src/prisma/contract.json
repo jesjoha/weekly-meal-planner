@@ -4,6 +4,10 @@
   "target": "postgres",
   "profileHash": "3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2",
   "roots": {
+    "recipes": {
+      "model": "Recipe",
+      "namespace": "public"
+    },
     "users": {
       "model": "User",
       "namespace": "public"
@@ -13,6 +17,67 @@
     "namespaces": {
       "public": {
         "models": {
+          "Recipe": {
+            "fields": {
+              "defaultServings": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "instructions": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "name": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "prepMinutes": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {},
+            "storage": {
+              "fields": {
+                "defaultServings": {
+                  "column": "default_servings"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "instructions": {
+                  "column": "instructions"
+                },
+                "name": {
+                  "column": "name"
+                },
+                "prepMinutes": {
+                  "column": "prep_minutes"
+                }
+              },
+              "namespaceId": "public",
+              "table": "recipes"
+            }
+          },
           "User": {
             "fields": {
               "email": {
@@ -63,6 +128,61 @@
       "public": {
         "entries": {
           "table": {
+            "recipes": {
+              "columns": {
+                "default_servings": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "kind": "literal",
+                    "value": 4
+                  },
+                  "nullable": false
+                },
+                "id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "instructions": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "name": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "prep_minutes": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "kind": "literal",
+                    "value": 30
+                  },
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "name"
+                  ]
+                }
+              ]
+            },
             "users": {
               "columns": {
                 "email": {
@@ -106,7 +226,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "9bf8aeae06a5973ab4d772c6d18173111325cd62f4b6357ac9d97edb7a879928"
+    "storageHash": "3ff6829099dde58fa4f926e729cbdbc1aa400e6aadcb20110ec7bb9f57287ea9"
   },
   "capabilities": {
     "postgres": {
