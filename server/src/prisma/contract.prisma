@@ -44,3 +44,15 @@ model PlanEntry {
   @@map("plan_entries")
 }
 
+model RecipeIngredient {
+  recipeId      Int         @map("recipe_id")
+  ingredientId  Int         @map("ingredient_id")
+  quantity      Decimal
+  unit          String
+  recipe        Recipe      @relation(fields: [recipeId], references: [id])
+  ingredient    Ingredient  @relation(fields: [ingredientId], references: [id])
+
+  @@id([recipeId, ingredientId])
+  @@map("recipe_ingredients")
+}
+

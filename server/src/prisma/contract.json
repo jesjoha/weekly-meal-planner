@@ -16,6 +16,10 @@
       "model": "PlanEntry",
       "namespace": "public"
     },
+    "recipe_ingredients": {
+      "model": "RecipeIngredient",
+      "namespace": "public"
+    },
     "recipes": {
       "model": "Recipe",
       "namespace": "public"
@@ -249,6 +253,90 @@
               "table": "recipes"
             }
           },
+          "RecipeIngredient": {
+            "fields": {
+              "ingredientId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "quantity": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/numeric@1",
+                  "kind": "scalar"
+                }
+              },
+              "recipeId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "unit": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "ingredient": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "ingredientId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Ingredient",
+                  "namespace": "public"
+                }
+              },
+              "recipe": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "recipeId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Recipe",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "ingredientId": {
+                  "column": "ingredient_id"
+                },
+                "quantity": {
+                  "column": "quantity"
+                },
+                "recipeId": {
+                  "column": "recipe_id"
+                },
+                "unit": {
+                  "column": "unit"
+                }
+              },
+              "namespaceId": "public",
+              "table": "recipe_ingredients"
+            }
+          },
           "User": {
             "fields": {
               "email": {
@@ -463,6 +551,95 @@
               },
               "uniques": []
             },
+            "recipe_ingredients": {
+              "columns": {
+                "ingredient_id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "quantity": {
+                  "codecId": "pg/numeric@1",
+                  "dataType": "pg/numeric",
+                  "nullable": false
+                },
+                "recipe_id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "unit": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "recipe_ingredients_recipe_id_idx_bc78e692"
+                  },
+                  "source": {
+                    "columns": [
+                      "recipe_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "recipe_ingredients"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "recipes"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "recipe_ingredients_ingredient_id_idx_30032a11"
+                  },
+                  "source": {
+                    "columns": [
+                      "ingredient_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "recipe_ingredients"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "ingredients"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "ingredient_id"
+                  ],
+                  "name": "recipe_ingredients_ingredient_id_idx_30032a11",
+                  "prefix": "recipe_ingredients_ingredient_id_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "recipe_id"
+                  ],
+                  "name": "recipe_ingredients_recipe_id_idx_bc78e692",
+                  "prefix": "recipe_ingredients_recipe_id_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "recipe_id",
+                  "ingredient_id"
+                ]
+              },
+              "uniques": []
+            },
             "recipes": {
               "columns": {
                 "default_servings": {
@@ -561,7 +738,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "3b549dd8900105009e97b75ad3a1e08a05335369ffd475312819bff81919e175"
+    "storageHash": "9813fa6bda403e4a1d47f65815a2e5b6664ee7231780c2ccdb43618b653d530f"
   },
   "capabilities": {
     "postgres": {

@@ -23,7 +23,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'3b549dd8900105009e97b75ad3a1e08a05335369ffd475312819bff81919e175'>;
+  StorageHashBase<'9813fa6bda403e4a1d47f65815a2e5b6664ee7231780c2ccdb43618b653d530f'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
@@ -336,6 +336,15 @@ export namespace Models {
     prepMinutes: FieldOutputTypes['public']['Recipe']['prepMinutes'];
     readonly [RelationKeys]?: never;
   };
+  export type public_RecipeIngredient = {
+    ingredientId: FieldOutputTypes['public']['RecipeIngredient']['ingredientId'];
+    quantity: FieldOutputTypes['public']['RecipeIngredient']['quantity'];
+    recipeId: FieldOutputTypes['public']['RecipeIngredient']['recipeId'];
+    unit: FieldOutputTypes['public']['RecipeIngredient']['unit'];
+    ingredient: public_Ingredient;
+    recipe: public_Recipe;
+    readonly [RelationKeys]?: 'ingredient' | 'recipe';
+  };
   export type public_User = {
     email: FieldOutputTypes['public']['User']['email'];
     id: FieldOutputTypes['public']['User']['id'];
@@ -350,6 +359,7 @@ export declare const models: {
     MealPlan: Models.public_MealPlan;
     PlanEntry: Models.public_PlanEntry;
     Recipe: Models.public_Recipe;
+    RecipeIngredient: Models.public_RecipeIngredient;
     User: Models.public_User;
   };
 };
@@ -501,6 +511,76 @@ type ContractBase = Omit<
                 },
               ];
             };
+            readonly recipe_ingredients: {
+              columns: {
+                readonly ingredient_id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly quantity: {
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly recipe_id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly unit: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['recipe_id', 'ingredient_id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'recipe_ingredients_ingredient_id_idx_30032a11';
+                  readonly prefix: 'recipe_ingredients_ingredient_id_idx';
+                  readonly columns: readonly ['ingredient_id'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'recipe_ingredients_recipe_id_idx_bc78e692';
+                  readonly prefix: 'recipe_ingredients_recipe_id_idx';
+                  readonly columns: readonly ['recipe_id'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'recipe_ingredients';
+                    readonly columns: readonly ['recipe_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'recipes';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'recipe_ingredients';
+                    readonly columns: readonly ['ingredient_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ingredients';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
             readonly recipes: {
               columns: {
                 readonly default_servings: {
@@ -600,6 +680,10 @@ type ContractBase = Omit<
     readonly plan_entries: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'PlanEntry';
+    };
+    readonly recipe_ingredients: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'RecipeIngredient';
     };
     readonly recipes: { readonly namespace: 'public' & NamespaceId; readonly model: 'Recipe' };
     readonly users: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
@@ -748,6 +832,62 @@ type ContractBase = Omit<
                 readonly instructions: { readonly column: 'instructions' };
                 readonly name: { readonly column: 'name' };
                 readonly prepMinutes: { readonly column: 'prep_minutes' };
+              };
+            };
+          };
+          readonly RecipeIngredient: {
+            readonly fields: {
+              readonly ingredientId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly quantity: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/numeric@1' };
+              };
+              readonly recipeId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly unit: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly ingredient: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Ingredient';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['ingredientId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly recipe: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Recipe';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['recipeId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'recipe_ingredients';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly ingredientId: { readonly column: 'ingredient_id' };
+                readonly quantity: { readonly column: 'quantity' };
+                readonly recipeId: { readonly column: 'recipe_id' };
+                readonly unit: { readonly column: 'unit' };
               };
             };
           };

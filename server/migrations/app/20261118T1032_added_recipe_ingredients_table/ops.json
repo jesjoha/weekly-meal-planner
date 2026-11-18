@@ -1,0 +1,251 @@
+[
+  {
+    "id": "table.recipe_ingredients",
+    "label": "Create table \"recipe_ingredients\"",
+    "summary": "Creates table \"recipe_ingredients\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "recipe_ingredients"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"recipe_ingredients\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"recipe_ingredients\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"recipe_ingredients\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"recipe_ingredients\"",
+        "sql": "CREATE TABLE \"public\".\"recipe_ingredients\" (\n  \"ingredient_id\" int4 NOT NULL,\n  \"quantity\" numeric NOT NULL,\n  \"recipe_id\" int4 NOT NULL,\n  \"unit\" text NOT NULL,\n  PRIMARY KEY (\"recipe_id\", \"ingredient_id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"recipe_ingredients\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"recipe_ingredients\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"recipe_ingredients\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.recipe_ingredients.recipe_ingredients_ingredient_id_idx_30032a11",
+    "label": "Create index \"recipe_ingredients_ingredient_id_idx_30032a11\" on \"recipe_ingredients\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "recipe_ingredients_ingredient_id_idx_30032a11",
+        "table": "recipe_ingredients"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"recipe_ingredients_ingredient_id_idx_30032a11\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"recipe_ingredients_ingredient_id_idx_30032a11\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"recipe_ingredients_ingredient_id_idx_30032a11\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"recipe_ingredients_ingredient_id_idx_30032a11\"",
+        "sql": "CREATE INDEX \"recipe_ingredients_ingredient_id_idx_30032a11\" ON \"public\".\"recipe_ingredients\" (\"ingredient_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"recipe_ingredients_ingredient_id_idx_30032a11\" exists on \"recipe_ingredients\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"recipe_ingredients_ingredient_id_idx_30032a11\"",
+          "i",
+          "I",
+          "\"public\".\"recipe_ingredients\"",
+          "btree",
+          "[\"ingredient_id\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.recipe_ingredients.recipe_ingredients_recipe_id_idx_bc78e692",
+    "label": "Create index \"recipe_ingredients_recipe_id_idx_bc78e692\" on \"recipe_ingredients\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "recipe_ingredients_recipe_id_idx_bc78e692",
+        "table": "recipe_ingredients"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"recipe_ingredients_recipe_id_idx_bc78e692\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"recipe_ingredients_recipe_id_idx_bc78e692\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"recipe_ingredients_recipe_id_idx_bc78e692\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"recipe_ingredients_recipe_id_idx_bc78e692\"",
+        "sql": "CREATE INDEX \"recipe_ingredients_recipe_id_idx_bc78e692\" ON \"public\".\"recipe_ingredients\" (\"recipe_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"recipe_ingredients_recipe_id_idx_bc78e692\" exists on \"recipe_ingredients\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"recipe_ingredients_recipe_id_idx_bc78e692\"",
+          "i",
+          "I",
+          "\"public\".\"recipe_ingredients\"",
+          "btree",
+          "[\"recipe_id\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.recipe_ingredients.recipe_ingredients_recipe_id_fkey",
+    "label": "Add foreign key \"recipe_ingredients_recipe_id_fkey\" on \"recipe_ingredients\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "recipe_ingredients_recipe_id_fkey",
+        "table": "recipe_ingredients"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"recipe_ingredients_recipe_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "recipe_ingredients_recipe_id_fkey",
+          "public",
+          "\"public\".\"recipe_ingredients\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"recipe_ingredients_recipe_id_fkey\" on \"recipe_ingredients\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"recipe_ingredients_recipe_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"recipe_ingredients\"\nADD CONSTRAINT \"recipe_ingredients_recipe_id_fkey\"\nFOREIGN KEY (\"recipe_id\")\nREFERENCES \"public\".\"recipes\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"recipe_ingredients_recipe_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "recipe_ingredients_recipe_id_fkey",
+          "public",
+          "\"public\".\"recipe_ingredients\"",
+          "f",
+          "[\"recipe_id\"]",
+          "\"public\".\"recipes\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.recipe_ingredients.recipe_ingredients_ingredient_id_fkey",
+    "label": "Add foreign key \"recipe_ingredients_ingredient_id_fkey\" on \"recipe_ingredients\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "recipe_ingredients_ingredient_id_fkey",
+        "table": "recipe_ingredients"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"recipe_ingredients_ingredient_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "recipe_ingredients_ingredient_id_fkey",
+          "public",
+          "\"public\".\"recipe_ingredients\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"recipe_ingredients_ingredient_id_fkey\" on \"recipe_ingredients\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"recipe_ingredients_ingredient_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"recipe_ingredients\"\nADD CONSTRAINT \"recipe_ingredients_ingredient_id_fkey\"\nFOREIGN KEY (\"ingredient_id\")\nREFERENCES \"public\".\"ingredients\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"recipe_ingredients_ingredient_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "recipe_ingredients_ingredient_id_fkey",
+          "public",
+          "\"public\".\"recipe_ingredients\"",
+          "f",
+          "[\"ingredient_id\"]",
+          "\"public\".\"ingredients\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  }
+]
