@@ -3,7 +3,9 @@
 
 @import '@skeletonlabs/skeleton';
 @import '@skeletonlabs/skeleton-svelte';
+
 @import '@skeletonlabs/skeleton/themes/cerberus';
+@import '@skeletonlabs/skeleton/themes/catppuccin';
 
 .my-card {
   @apply card flex-row p-4 m-10 rounded-lg shadow-md;
@@ -16,4 +18,9 @@
 }
 h1 {
   @apply text-3xl font-bold;
+}
+
+.toolbar {
+  @apply bg-gray-800 text-white p-4;
+  @apply flex;
 }
