@@ -23,7 +23,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'3ff6829099dde58fa4f926e729cbdbc1aa400e6aadcb20110ec7bb9f57287ea9'>;
+  StorageHashBase<'81897d24efebb3b46d0c72c427774650aaa23c841bb6e1a4c51ce4e1c3454eeb'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
@@ -308,6 +308,11 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 >;
 
 export namespace Models {
+  export type public_MealPlan = {
+    id: FieldOutputTypes['public']['MealPlan']['id'];
+    weekStart: FieldOutputTypes['public']['MealPlan']['weekStart'];
+    readonly [RelationKeys]?: never;
+  };
   export type public_Recipe = {
     defaultServings: FieldOutputTypes['public']['Recipe']['defaultServings'];
     id: FieldOutputTypes['public']['Recipe']['id'];
@@ -326,6 +331,7 @@ export namespace Models {
 
 export declare const models: {
   public: {
+    MealPlan: Models.public_MealPlan;
     Recipe: Models.public_Recipe;
     User: Models.public_User;
   };
@@ -349,6 +355,31 @@ type ContractBase = Omit<
         readonly kind: 'postgres-schema';
         readonly entries: {
           readonly table: {
+            readonly meal_plans: {
+              columns: {
+                readonly id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'autoincrement()';
+                  };
+                  readonly many: false;
+                };
+                readonly week_start: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['week_start'] }];
+              indexes: readonly [];
+              foreignKeys: readonly [];
+            };
             readonly recipes: {
               columns: {
                 readonly default_servings: {
@@ -440,6 +471,7 @@ type ContractBase = Omit<
   readonly target: 'postgres';
   readonly targetFamily: 'sql';
   readonly roots: {
+    readonly meal_plans: { readonly namespace: 'public' & NamespaceId; readonly model: 'MealPlan' };
     readonly recipes: { readonly namespace: 'public' & NamespaceId; readonly model: 'Recipe' };
     readonly users: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
   };
@@ -447,6 +479,31 @@ type ContractBase = Omit<
     readonly namespaces: {
       readonly public: {
         readonly models: {
+          readonly MealPlan: {
+            readonly fields: {
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly weekStart: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+            };
+            readonly relations: Record<string, never>;
+            readonly storage: {
+              readonly table: 'meal_plans';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly id: { readonly column: 'id' };
+                readonly weekStart: { readonly column: 'week_start' };
+              };
+            };
+          };
           readonly Recipe: {
             readonly fields: {
               readonly defaultServings: {

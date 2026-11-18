@@ -12,8 +12,16 @@ model Recipe {
   id                Int       @id @default(autoincrement())
   name              String    @unique
   instructions      String?
-  defaultServings  Int       @default(4) @map("default_servings")
-  prepMinutes      Int       @default(30) @map("prep_minutes")
+  defaultServings   Int       @default(4) @map("default_servings")
+  prepMinutes       Int       @default(30) @map("prep_minutes")
 
   @@map("recipes")
 }
+
+model MealPlan {
+  id        Int       @id @default(autoincrement())
+  weekStart DateTime  @unique @map("week_start")
+
+  @@map("meal_plans")
+}
+
