@@ -4,6 +4,7 @@ import { cors } from 'hono/cors'
 import { logger } from 'hono/logger'
 
 import * as userController from './controllers/userController.js'
+import * as recipeController from './controllers/recipeController.js'
 
 const app = new Hono()
 app.use('*', logger())
@@ -24,5 +25,11 @@ api.get('/hello', (c: Context) => {
 
 
 api.get('/users', userController.getAllUsers)
+
+/**
+ * Recipe routes
+ */
+api.get('/recipes', recipeController.getAllRecipes)
+api.get('/recipes/:id', recipeController.getRecipeById)
 
 export default app
