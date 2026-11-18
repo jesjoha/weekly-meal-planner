@@ -1,2 +1,11 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/forms';
+
+@import '@skeletonlabs/skeleton';
+@import '@skeletonlabs/skeleton-svelte';
+@import '@skeletonlabs/skeleton/themes/cerberus';
+
+.my-card {
+  @apply card flex-row p-4 m-10 rounded-lg shadow-md;
+  @apply bg-amber-400
+}
