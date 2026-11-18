@@ -12,6 +12,10 @@
       "model": "MealPlan",
       "namespace": "public"
     },
+    "plan_entries": {
+      "model": "PlanEntry",
+      "namespace": "public"
+    },
     "recipes": {
       "model": "Recipe",
       "namespace": "public"
@@ -98,6 +102,90 @@
               },
               "namespaceId": "public",
               "table": "meal_plans"
+            }
+          },
+          "PlanEntry": {
+            "fields": {
+              "dayOfWeek": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "mealPlanId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "recipeId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "mealPlan": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "mealPlanId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "MealPlan",
+                  "namespace": "public"
+                }
+              },
+              "recipe": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "recipeId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Recipe",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "dayOfWeek": {
+                  "column": "day_of_week"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "mealPlanId": {
+                  "column": "meal_plan_id"
+                },
+                "recipeId": {
+                  "column": "recipe_id"
+                }
+              },
+              "namespaceId": "public",
+              "table": "plan_entries"
             }
           },
           "Recipe": {
@@ -283,6 +371,98 @@
                 }
               ]
             },
+            "plan_entries": {
+              "columns": {
+                "day_of_week": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "meal_plan_id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "recipe_id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "plan_entries_meal_plan_id_idx_64c562db"
+                  },
+                  "source": {
+                    "columns": [
+                      "meal_plan_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "plan_entries"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "meal_plans"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "plan_entries_recipe_id_idx_bc78e692"
+                  },
+                  "source": {
+                    "columns": [
+                      "recipe_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "plan_entries"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "recipes"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "meal_plan_id"
+                  ],
+                  "name": "plan_entries_meal_plan_id_idx_64c562db",
+                  "prefix": "plan_entries_meal_plan_id_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "recipe_id"
+                  ],
+                  "name": "plan_entries_recipe_id_idx_bc78e692",
+                  "prefix": "plan_entries_recipe_id_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": []
+            },
             "recipes": {
               "columns": {
                 "default_servings": {
@@ -381,7 +561,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "a55df8ca39f77cad2edba25dd4163cc777609571294605a1061c156ab8368c78"
+    "storageHash": "3b549dd8900105009e97b75ad3a1e08a05335369ffd475312819bff81919e175"
   },
   "capabilities": {
     "postgres": {

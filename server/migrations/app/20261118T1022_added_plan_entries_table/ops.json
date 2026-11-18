@@ -1,0 +1,251 @@
+[
+  {
+    "id": "table.plan_entries",
+    "label": "Create table \"plan_entries\"",
+    "summary": "Creates table \"plan_entries\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "plan_entries"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"plan_entries\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"plan_entries\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"plan_entries\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"plan_entries\"",
+        "sql": "CREATE TABLE \"public\".\"plan_entries\" (\n  \"day_of_week\" int4 NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"meal_plan_id\" int4 NOT NULL,\n  \"recipe_id\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"plan_entries\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"plan_entries\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"plan_entries\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.plan_entries.plan_entries_meal_plan_id_idx_64c562db",
+    "label": "Create index \"plan_entries_meal_plan_id_idx_64c562db\" on \"plan_entries\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "plan_entries_meal_plan_id_idx_64c562db",
+        "table": "plan_entries"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"plan_entries_meal_plan_id_idx_64c562db\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"plan_entries_meal_plan_id_idx_64c562db\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"plan_entries_meal_plan_id_idx_64c562db\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"plan_entries_meal_plan_id_idx_64c562db\"",
+        "sql": "CREATE INDEX \"plan_entries_meal_plan_id_idx_64c562db\" ON \"public\".\"plan_entries\" (\"meal_plan_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"plan_entries_meal_plan_id_idx_64c562db\" exists on \"plan_entries\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"plan_entries_meal_plan_id_idx_64c562db\"",
+          "i",
+          "I",
+          "\"public\".\"plan_entries\"",
+          "btree",
+          "[\"meal_plan_id\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.plan_entries.plan_entries_recipe_id_idx_bc78e692",
+    "label": "Create index \"plan_entries_recipe_id_idx_bc78e692\" on \"plan_entries\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "plan_entries_recipe_id_idx_bc78e692",
+        "table": "plan_entries"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"plan_entries_recipe_id_idx_bc78e692\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"plan_entries_recipe_id_idx_bc78e692\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"plan_entries_recipe_id_idx_bc78e692\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"plan_entries_recipe_id_idx_bc78e692\"",
+        "sql": "CREATE INDEX \"plan_entries_recipe_id_idx_bc78e692\" ON \"public\".\"plan_entries\" (\"recipe_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"plan_entries_recipe_id_idx_bc78e692\" exists on \"plan_entries\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"plan_entries_recipe_id_idx_bc78e692\"",
+          "i",
+          "I",
+          "\"public\".\"plan_entries\"",
+          "btree",
+          "[\"recipe_id\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.plan_entries.plan_entries_meal_plan_id_fkey",
+    "label": "Add foreign key \"plan_entries_meal_plan_id_fkey\" on \"plan_entries\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "plan_entries_meal_plan_id_fkey",
+        "table": "plan_entries"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"plan_entries_meal_plan_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "plan_entries_meal_plan_id_fkey",
+          "public",
+          "\"public\".\"plan_entries\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"plan_entries_meal_plan_id_fkey\" on \"plan_entries\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"plan_entries_meal_plan_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"plan_entries\"\nADD CONSTRAINT \"plan_entries_meal_plan_id_fkey\"\nFOREIGN KEY (\"meal_plan_id\")\nREFERENCES \"public\".\"meal_plans\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"plan_entries_meal_plan_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "plan_entries_meal_plan_id_fkey",
+          "public",
+          "\"public\".\"plan_entries\"",
+          "f",
+          "[\"meal_plan_id\"]",
+          "\"public\".\"meal_plans\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.plan_entries.plan_entries_recipe_id_fkey",
+    "label": "Add foreign key \"plan_entries_recipe_id_fkey\" on \"plan_entries\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "plan_entries_recipe_id_fkey",
+        "table": "plan_entries"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"plan_entries_recipe_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "plan_entries_recipe_id_fkey",
+          "public",
+          "\"public\".\"plan_entries\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"plan_entries_recipe_id_fkey\" on \"plan_entries\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"plan_entries_recipe_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"plan_entries\"\nADD CONSTRAINT \"plan_entries_recipe_id_fkey\"\nFOREIGN KEY (\"recipe_id\")\nREFERENCES \"public\".\"recipes\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"plan_entries_recipe_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "plan_entries_recipe_id_fkey",
+          "public",
+          "\"public\".\"plan_entries\"",
+          "f",
+          "[\"recipe_id\"]",
+          "\"public\".\"recipes\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  }
+]

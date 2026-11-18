@@ -33,5 +33,14 @@ model Ingredient {
   @@map("ingredients")
 }
 
+model PlanEntry {
+  id          Int       @id @default(autoincrement())
+  mealPlanId  Int       @map("meal_plan_id")
+  recipeId    Int       @map("recipe_id")
+  dayOfWeek   Int       @map("day_of_week")
+  mealPlan    MealPlan  @relation(fields: [mealPlanId], references: [id])
+  recipe      Recipe    @relation(fields: [recipeId], references: [id])
 
+  @@map("plan_entries")
+}
 
