@@ -11,12 +11,13 @@ async function main() {
       name : "sushi",
       instructions : "buy from cittari."
     }
-  ]
+    ]
 
-  for (const recipe of recipesToAdd) {
-    const created = await db.orm.public.Recipe.create(recipe)
-    console.log("Created:", created)
-  }
+  const insertedRecipes = await db.orm.public.Recipe.createAndCount(recipesToAdd, {
+    onConflict: "skip",
+    conflictOn: ["name"]
+  });
+  console.log("Inserted recipes:", insertedRecipes);
 
   const recipes = await db.orm.public.Recipe.all();
   console.log("All Recipes:", recipes);
