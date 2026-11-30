@@ -34,6 +34,8 @@ api.get('/users', userController.getAllUsers)
  */
 api.get('/recipes', recipeController.getAllRecipes)
 api.get('/recipes/:id', recipeController.getRecipeById)
+api.post('/recipes/new', recipeController.createRecipe)
+api.delete('/recipes/:id', recipeController.removeRecipe)
 
 /**
  * Ingredient routes

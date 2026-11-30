@@ -10,4 +10,14 @@ const getRecipeById = async (id: number) => {
   return recipe;
 };
 
-export { getAllRecipes, getRecipeById };
+const createRecipe = async (name: string, instructions: string, defaultServings: number, prepMinutes: number) => {
+  const recipe = await recipeRepository.createRecipe(name, instructions, defaultServings, prepMinutes);
+  return recipe;
+};
+
+const removeRecipe = async (id: number) => {
+  const recipe = await recipeRepository.removeRecipe(id);
+  return recipe;
+};
+
+export { getAllRecipes, getRecipeById, createRecipe, removeRecipe };

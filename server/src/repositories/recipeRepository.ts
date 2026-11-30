@@ -20,4 +20,26 @@ const getRecipeById = async (id: number) => {
 	return recipe;
 };
 
-export { getAllRecipes, getRecipeById };
+const createRecipe = async (name: string, instructions: string, defaultServings: number, prepMinutes: number) => {
+	const recipe = await db.orm.public.Recipe
+		.select(...returnCols)
+		.create({
+			name,
+			instructions,
+			defaultServings,
+			prepMinutes
+		});
+
+	return recipe;
+}
+
+const removeRecipe = async (id: number) => {
+	const recipe = await db.orm.public.Recipe
+		.select(...returnCols)
+		.where({ id })
+		.delete();
+
+	return recipe;
+}
+
+export { getAllRecipes, getRecipeById, createRecipe, removeRecipe };
