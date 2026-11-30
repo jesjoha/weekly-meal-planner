@@ -23,7 +23,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'9813fa6bda403e4a1d47f65815a2e5b6664ee7231780c2ccdb43618b653d530f'>;
+  StorageHashBase<'a3316809cf666e8af9cc4cbc79bbc722d9b16d47ad25422c588ec1114f150c4a'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
@@ -469,7 +469,7 @@ type ContractBase = Omit<
                 };
               };
               primaryKey: { readonly columns: readonly ['id'] };
-              uniques: readonly [];
+              uniques: readonly [{ readonly columns: readonly ['meal_plan_id', 'recipe_id'] }];
               indexes: readonly [
                 {
                   readonly name: 'plan_entries_meal_plan_id_idx_64c562db';

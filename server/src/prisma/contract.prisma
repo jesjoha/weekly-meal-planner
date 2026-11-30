@@ -41,6 +41,7 @@ model PlanEntry {
   mealPlan    MealPlan  @relation(fields: [mealPlanId], references: [id])
   recipe      Recipe    @relation(fields: [recipeId], references: [id])
 
+  @@unique([mealPlanId, recipeId])
   @@map("plan_entries")
 }
 
