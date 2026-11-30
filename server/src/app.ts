@@ -6,6 +6,7 @@ import { logger } from 'hono/logger'
 import * as userController from './controllers/userController.js'
 import * as recipeController from './controllers/recipeController.js'
 import * as ingredientController from './controllers/ingredientController.js'
+import * as mealPlanController from './controllers/mealPlanController.js'
 
 const app = new Hono()
 app.use('*', logger())
@@ -41,5 +42,13 @@ api.get('/ingredients/:id', ingredientController.getIngredientById)
 api.post('/ingredients/new', ingredientController.createIngredient)
 api.delete('/ingredients/:id', ingredientController.removeIngredient)
 api.put('/ingredients/:id', ingredientController.updateIngredient)
+
+/**
+ * Meal Plan routes
+ */
+api.get('/plans', mealPlanController.getAllPlans)
+api.get('/plans/:id', mealPlanController.getPlanById)
+api.post('/plans/new', mealPlanController.createPlan)
+api.delete('/plans/:id', mealPlanController.removePlan)
 
 export default app

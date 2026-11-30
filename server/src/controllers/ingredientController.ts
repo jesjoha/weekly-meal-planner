@@ -26,13 +26,15 @@ const updateIngredient = async (c: Context) => {
     if (!data.name || !data.category) {
         return c.json({ error: 'Name and category are required' }, 400);
     }
-
-    try {
-        const ingredient = await ingredientService.updateIngredient(id, data.name, data.category);
-        return c.json(ingredient);
-    } catch (error) {
+    
+    const ingredient = await ingredientService.updateIngredient(id, data.name, data.category);
+       
+    if (!ingredient) {
         return c.json({ error: 'Ingredient not found' }, 404);
     }
+
+    return c.json(ingredient);
+    
 }
 
 const createIngredient = async (c: Context) => {
@@ -53,12 +55,14 @@ const createIngredient = async (c: Context) => {
 const removeIngredient = async (c: Context) => {
     const id = Number(c.req.param('id'));
 
-    try {
-        const ingredient = await ingredientService.removeIngredient(id);
-        return c.json(ingredient);
-    } catch (error) {
+    
+    const ingredient = await ingredientService.removeIngredient(id);
+    
+    if (!ingredient) {
         return c.json({ error: 'Ingredient not found' }, 404);
     }
+    return c.json(ingredient);
+   
 }
 
 export { getAllIngredients, getIngredientById, updateIngredient, createIngredient, removeIngredient };
