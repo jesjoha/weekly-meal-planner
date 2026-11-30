@@ -1,4 +1,4 @@
-import { db } from "./src/prisma/db";
+import { db } from "../src/prisma/db";
 
 async function main() {
   const created = await db.orm.public.User.create({
