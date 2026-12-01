@@ -47,3 +47,7 @@ main {
   @apply bg-tertiary-900 text-gray-50;
 }
 
+.recipe-card {
+  @apply card flex-row p-4 m-4 rounded-lg shadow-md;
+  @apply bg-secondary-900 text-gray-50;
+}

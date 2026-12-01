@@ -1,5 +1,5 @@
 <script lang="ts">
-import { useIngredientState } from '#lib/assets/ingredientState.svelte.ts';
+import { useIngredientState } from '#lib/states/ingredientState.svelte.ts';
 import IngredientItem from '#lib/components/IngredientItem.svelte';
 
 const ingredientState = useIngredientState();

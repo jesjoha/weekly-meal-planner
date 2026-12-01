@@ -1,4 +1,3 @@
-import { browser } from '$app/env';
 import * as ingredientsApi from '#lib/apis/ingredients-api.ts';
 import type { Ingredient } from '#lib/types.ts';
 
@@ -22,13 +21,13 @@ const useIngredientState = () => {
             return ingredients;
             
         },
-        getOne: async (id: string) => {
+        getOne: async (id: number) => {
             
             const ingredient = await ingredientsApi.getIngredient(id);
             return ingredient;
             
         },
-        remove: async (id: string) => {
+        remove: async (id: number) => {
             
             await ingredientsApi.removeIngredient(id);
             ingredientState = ingredientState.filter(ingredient => ingredient.id !== id);

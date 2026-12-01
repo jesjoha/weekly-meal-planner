@@ -10,7 +10,7 @@ const getIngredients = async () => {
     return data;
 }
 
-const getIngredient = async (id: string) => {
+const getIngredient = async (id: number) => {
     const response = await fetch(`${PUBLIC_API_URL}/ingredients/${id}`);
     if (!response.ok) {
         throw new Error(`Failed to fetch ingredient with id ${id}`);
@@ -34,7 +34,7 @@ const createIngredient = async (ingredient: Ingredient) => {
     return data;
 }
 
-const removeIngredient = async (id: string) => {
+const removeIngredient = async (id: number) => {
     const response = await fetch(`${PUBLIC_API_URL}/ingredients/${id}`, {
         method: 'DELETE'
     });
