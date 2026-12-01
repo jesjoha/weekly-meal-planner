@@ -1,7 +1,8 @@
 <script lang="ts">
     import Menu from './Menu.svelte';
     import { AppBar } from '@skeletonlabs/skeleton-svelte';
-    import BotOff from '@lucide/svelte/icons/bot-off';
+    import BotToaster from './BotToaster.svelte';
+    
     const title = "Weekly Meal Planner";
     
 </script>
@@ -18,9 +19,7 @@
             <p><a href="/">{title}</a></p>
         </AppBar.Headline>
         <AppBar.Trail class="justify-end">
-            <button type="button" class="btn-icon">
-                <BotOff class="size-6" />
-            </button>
+            <BotToaster />
         </AppBar.Trail>
     </AppBar.Toolbar>
 </AppBar>
