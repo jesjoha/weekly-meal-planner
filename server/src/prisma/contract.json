@@ -265,7 +265,7 @@
               "quantity": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/numeric@1",
+                  "codecId": "pg/float8@1",
                   "kind": "scalar"
                 }
               },
@@ -566,8 +566,8 @@
                   "nullable": false
                 },
                 "quantity": {
-                  "codecId": "pg/numeric@1",
-                  "dataType": "pg/numeric",
+                  "codecId": "pg/float8@1",
+                  "dataType": "pg/float8",
                   "nullable": false
                 },
                 "recipe_id": {
@@ -745,7 +745,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "a3316809cf666e8af9cc4cbc79bbc722d9b16d47ad25422c588ec1114f150c4a"
+    "storageHash": "63a58d089fb08ff812379a541978d4794d84910c30fdf7b2aa4cda9c0aafaf2c"
   },
   "capabilities": {
     "postgres": {

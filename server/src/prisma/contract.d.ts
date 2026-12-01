@@ -23,7 +23,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'a3316809cf666e8af9cc4cbc79bbc722d9b16d47ad25422c588ec1114f150c4a'>;
+  StorageHashBase<'63a58d089fb08ff812379a541978d4794d84910c30fdf7b2aa4cda9c0aafaf2c'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
@@ -520,8 +520,8 @@ type ContractBase = Omit<
                   readonly many: false;
                 };
                 readonly quantity: {
-                  readonly dataType: 'pg/numeric';
-                  readonly codecId: 'pg/numeric@1';
+                  readonly dataType: 'pg/float8';
+                  readonly codecId: 'pg/float8@1';
                   readonly nullable: false;
                   readonly many: false;
                 };
@@ -843,7 +843,7 @@ type ContractBase = Omit<
               };
               readonly quantity: {
                 readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/numeric@1' };
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
               };
               readonly recipeId: {
                 readonly nullable: false;

@@ -1,0 +1,59 @@
+[
+  {
+    "id": "alterType.recipe_ingredients.quantity",
+    "label": "Alter type of \"recipe_ingredients\".\"quantity\" to float8",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "quantity",
+        "table": "recipe_ingredients"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"quantity\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "recipe_ingredients",
+          "quantity"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"quantity\" on \"recipe_ingredients\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "alter type of \"quantity\" to float8",
+        "sql": "ALTER TABLE \"public\".\"recipe_ingredients\" ALTER COLUMN \"quantity\" TYPE float8 USING \"quantity\"::float8",
+        "meta": {
+          "convertedColumn": {
+            "table": "recipe_ingredients",
+            "column": "quantity",
+            "by": "cast"
+          }
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"quantity\" has type \"double precision\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "recipe_ingredients",
+          "quantity",
+          "double precision"
+        ]
+      }
+    ],
+    "meta": {
+      "warning": "TABLE_REWRITE"
+    }
+  }
+]

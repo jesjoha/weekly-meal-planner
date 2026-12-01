@@ -28,13 +28,13 @@ const createEntry = async (c: Context) => {
     const planId = Number(c.req.param('planId'));
     const data = await c.req.json();
 
-    if (!data.mealPlanId || !data.recipeId || !data.dayOfWeek) {
+    if (!data.recipeId || !data.dayOfWeek) {
         return c.json({ error: 'Missing required fields' }, 400);
     }
 
     try {
         const entry = await planEntryService.createEntry(
-            data.mealPlanId,
+            planId,
             data.recipeId,
             data.dayOfWeek
 

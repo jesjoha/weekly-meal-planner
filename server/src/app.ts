@@ -8,6 +8,7 @@ import * as recipeController from './controllers/recipeController.js'
 import * as ingredientController from './controllers/ingredientController.js'
 import * as mealPlanController from './controllers/mealPlanController.js'
 import * as planEntryController from './controllers/planEntryController.js'
+import * as recipeIngredientController from './controllers/recipeIngredientController.js'
 
 const app = new Hono()
 app.use('*', logger())
@@ -34,7 +35,7 @@ api.get('/users', userController.getAllUsers)
  */
 api.get('/recipes', recipeController.getAllRecipes)
 api.get('/recipes/:id', recipeController.getRecipeById)
-api.post('/recipes/new', recipeController.createRecipe)
+api.post('/recipes', recipeController.createRecipe)
 api.delete('/recipes/:id', recipeController.removeRecipe)
 
 /**
@@ -42,22 +43,25 @@ api.delete('/recipes/:id', recipeController.removeRecipe)
  */
 api.get('/ingredients', ingredientController.getAllIngredients)
 api.get('/ingredients/:id', ingredientController.getIngredientById)
-api.post('/ingredients/new', ingredientController.createIngredient)
+api.post('/ingredients', ingredientController.createIngredient)
 api.delete('/ingredients/:id', ingredientController.removeIngredient)
 api.put('/ingredients/:id', ingredientController.updateIngredient)
 
 /**
- * Recipe Ingredient routes
- */
-
-
-/**
  * Meal Plan routes
- */
+*/
 api.get('/plans', mealPlanController.getAllPlans)
 api.get('/plans/:id', mealPlanController.getPlanById)
-api.post('/plans/new', mealPlanController.createPlan)
+api.post('/plans', mealPlanController.createPlan)
 api.delete('/plans/:id', mealPlanController.removePlan)
+
+/**
+ * Recipe Ingredient routes
+ */
+api.get('/recipes/:recipeId/ingredients', recipeIngredientController.getRecipeIngredients)
+api.get('/recipes/:recipeId/ingredients/:ingredientId', recipeIngredientController.getRecipeIngredientById)
+api.post('/recipes/:recipeId/ingredients', recipeIngredientController.createIngredient)
+api.delete('/recipes/:recipeId/ingredients/:ingredientId', recipeIngredientController.removeIngredient)
 
 /**
  * Plan Entry routes
