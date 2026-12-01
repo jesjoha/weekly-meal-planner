@@ -1,0 +1,48 @@
+import { PUBLIC_API_URL } from '$app/env/public';
+import type { Ingredient } from '#lib/types.ts';
+
+const getIngredients = async () => {
+    const response = await fetch(`${PUBLIC_API_URL}/ingredients`);
+    if (!response.ok) {
+        throw new Error('Failed to fetch ingredients');
+    }
+    const data = await response.json();
+    return data;
+}
+
+const getIngredient = async (id: string) => {
+    const response = await fetch(`${PUBLIC_API_URL}/ingredients/${id}`);
+    if (!response.ok) {
+        throw new Error(`Failed to fetch ingredient with id ${id}`);
+    }
+    const data = await response.json();
+    return data;
+}
+
+const createIngredient = async (ingredient: Ingredient) => {
+    const response = await fetch(`${PUBLIC_API_URL}/ingredients`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(ingredient)
+    });
+    if (!response.ok) {
+        throw new Error('Failed to create ingredient');
+    }
+    const data = await response.json();
+    return data;
+}
+
+const removeIngredient = async (id: string) => {
+    const response = await fetch(`${PUBLIC_API_URL}/ingredients/${id}`, {
+        method: 'DELETE'
+    });
+    if (!response.ok) {
+        throw new Error(`Failed to delete ingredient with id ${id}`);
+    }
+    const data = await response.json();
+    return data;
+}
+
+export { getIngredients, getIngredient, createIngredient, removeIngredient };

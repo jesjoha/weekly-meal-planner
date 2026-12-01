@@ -12,7 +12,9 @@ import * as recipeIngredientController from './controllers/recipeIngredientContr
 
 const app = new Hono()
 app.use('*', logger())
-app.use('*', cors())
+app.use('*', cors({
+  origin: 'http://localhost:5173',
+}))
 
 const api = app.basePath('/api')
 

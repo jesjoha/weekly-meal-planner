@@ -7,6 +7,26 @@
 @import '@skeletonlabs/skeleton/themes/cerberus';
 @import '@skeletonlabs/skeleton/themes/catppuccin';
 
+
+h1 {
+  @apply text-3xl font-bold;
+}
+
+h2 {
+  @apply text-2xl font-semibold;
+  @apply mb-4;
+  @apply text-gray-950;
+}
+
+h3 {
+  @apply text-xl font-semibold;
+}
+
+main {
+  @apply flex flex-col items-center justify-center;
+  @apply bg-gray-400;
+}
+
 .my-card {
   @apply card flex-row p-4 m-10 rounded-lg shadow-md;
   @apply bg-amber-400
@@ -16,11 +36,14 @@
   @apply bg-gray-800 text-white p-4;
   @apply flex mx-auto items-center justify-center;
 }
-h1 {
-  @apply text-3xl font-bold;
-}
 
 .toolbar {
-  @apply bg-gray-800 text-white p-4;
+  @apply bg-gray-800 text-white p-6;
   @apply flex;
 }
+
+.ingredient-card {
+  @apply card flex-row p-4 m-4 rounded-lg shadow-md;
+  @apply bg-tertiary-900 text-gray-50;
+}
+

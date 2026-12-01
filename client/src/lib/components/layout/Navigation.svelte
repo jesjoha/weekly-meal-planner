@@ -6,7 +6,7 @@
     ];
 </script>
 
-<nav class="bg-gray-800 text-white p-4 container mx-auto flex justify-center items-center">
+<nav class=" bg-gray-800 text-white p-4 container mx-auto flex justify-center items-center">
     <div>
         <ul class="flex space-x-4">
             {#each links as link}

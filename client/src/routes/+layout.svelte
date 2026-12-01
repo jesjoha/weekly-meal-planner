@@ -13,4 +13,9 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-{@render children()}
+<main class="flex flex-col min-h-screen">
+	<div class="grow container mx-auto p-4">
+		{@render children()}
+	</div>
+</main>
+
