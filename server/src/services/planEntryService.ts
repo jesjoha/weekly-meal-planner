@@ -4,16 +4,16 @@ const getEntriesByPlanId = async (planId: number) => {
     return await entryRepo.getEntriesByPlanId(planId);
 }
 
-const getEntryById = async (id: number) => {
-    return await entryRepo.getEntryById(id);
+const getEntryByRecipeId = async (planId: number, recipeId: number) => {
+    return await entryRepo.getEntryByRecipeId(planId, recipeId);
 }
 
 const createEntry = async (mealPlanId: number, recipeId: number, dayOfWeek: number) => {
     return await entryRepo.createEntry(mealPlanId, recipeId, dayOfWeek);
 }
 
-const removeEntry = async (id: number) => {
-    return await entryRepo.removeEntry(id);
+const removeEntry = async (mealPlanId: number, recipeId: number) => {
+    return await entryRepo.removeEntry(mealPlanId, recipeId);
 }
 
-export { getEntriesByPlanId, getEntryById, createEntry, removeEntry };
+export { getEntriesByPlanId, getEntryByRecipeId, createEntry, removeEntry };

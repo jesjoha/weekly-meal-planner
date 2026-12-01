@@ -16,9 +16,7 @@ const updateIngredient = async (id: number, name: string, category: string) => {
 }
 
 const createIngredient = async (name: string, category: string) => {
-    if (!category) {
-        return await ingredientService.createIngredientWithoutCategory(name);
-    }
+    
     const ingredient = await ingredientService.createIngredient(name, category);
     return ingredient;
 }

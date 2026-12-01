@@ -13,10 +13,10 @@ const getEntriesByPlanId = async (planId: number) => {
     return entry;
 }
 
-const getEntryById = async (id: number) => {
+const getEntryByRecipeId = async (mealPlanId: number, recipeId: number) => {
     const entry = db.orm.public.PlanEntry
         .select(...returnRows)
-        .where({ id })
+        .where({ mealPlanId, recipeId })
         .first();
 
     return entry;
@@ -34,13 +34,13 @@ const createEntry = async (mealPlanId: number, recipeId: number, dayOfWeek: numb
     return entry;
 }
 
-const removeEntry = async (id: number) => {
+const removeEntry = async (mealPlanId: number, recipeId: number) => {
     const entry = db.orm.public.PlanEntry
         .select(...returnRows)
-        .where({ id })
+        .where({ mealPlanId, recipeId })
         .delete();
 
     return entry;
 }
 
-export { getEntriesByPlanId, getEntryById, createEntry, removeEntry };
+export { getEntriesByPlanId, getEntryByRecipeId, createEntry, removeEntry };

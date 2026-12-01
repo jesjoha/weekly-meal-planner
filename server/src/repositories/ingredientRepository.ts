@@ -37,14 +37,6 @@ const createIngredient = async (name: string, category: string) => {
     return ingredient;
 }
 
-const createIngredientWithoutCategory = async (name: string) => {
-    const ingredient = await db.orm.public.Ingredient
-        .select(...returnCols)
-        .create({ name });
-
-    return ingredient;
-}
-
 const removeIngredient = async (id: number) => {
     const ingredient = await db.orm.public.Ingredient
         .select(...returnCols)
@@ -54,4 +46,4 @@ const removeIngredient = async (id: number) => {
     return ingredient;
 }
 
-export { getAllIngredients, getIngredientById, updateIngredient, createIngredient, createIngredientWithoutCategory, removeIngredient };
+export { getAllIngredients, getIngredientById, updateIngredient, createIngredient, removeIngredient };

@@ -47,6 +47,11 @@ api.delete('/ingredients/:id', ingredientController.removeIngredient)
 api.put('/ingredients/:id', ingredientController.updateIngredient)
 
 /**
+ * Recipe Ingredient routes
+ */
+
+
+/**
  * Meal Plan routes
  */
 api.get('/plans', mealPlanController.getAllPlans)
@@ -57,9 +62,9 @@ api.delete('/plans/:id', mealPlanController.removePlan)
 /**
  * Plan Entry routes
  */
-api.get('/entries', planEntryController.getEntriesByPlanId)
-api.get('/entries/:id', planEntryController.getEntryById)
-api.post('/entries/new', planEntryController.createEntry)
-api.delete('/entries/:id', planEntryController.removeEntry)
+api.get('plans/:planId/recipes', planEntryController.getEntriesByPlanId)
+api.get('/plans/:planId/recipes/:recipeId', planEntryController.getEntryByRecipeId)
+api.post('/plans/:planId/recipes', planEntryController.createEntry)
+api.delete('/plans/:planId/recipes/:recipeId', planEntryController.removeEntry)
 
 export default app

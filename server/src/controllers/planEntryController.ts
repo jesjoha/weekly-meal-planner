@@ -12,9 +12,10 @@ const getEntriesByPlanId = async (c: Context) => {
     return c.json(entries);
 }
 
-const getEntryById = async (c: Context) => {
-    const id = Number(c.req.param('id'));
-    const entry = await planEntryService.getEntryById(id);
+const getEntryByRecipeId = async (c: Context) => {
+    const planId = Number(c.req.param('planId'));
+    const recipeId = Number(c.req.param('recipeId'));
+    const entry = await planEntryService.getEntryByRecipeId(planId, recipeId);
 
     if (!entry) {
         return c.json({ error: 'Entry not found' }, 404);
@@ -24,6 +25,7 @@ const getEntryById = async (c: Context) => {
 }
 
 const createEntry = async (c: Context) => {
+    const planId = Number(c.req.param('planId'));
     const data = await c.req.json();
 
     if (!data.mealPlanId || !data.recipeId || !data.dayOfWeek) {
@@ -46,8 +48,9 @@ const createEntry = async (c: Context) => {
 }
 
 const removeEntry = async (c: Context) => {
-    const id = Number(c.req.param('id'));
-    const entry = await planEntryService.removeEntry(id);
+    const planId = Number(c.req.param('planId'));
+    const recipeId = Number(c.req.param('recipeId'));
+    const entry = await planEntryService.removeEntry(planId, recipeId);
 
     if (!entry) {
         return c.json({ error: 'Entry not found' }, 404);
@@ -56,4 +59,4 @@ const removeEntry = async (c: Context) => {
     return c.json(entry);
 }
 
-export { getEntriesByPlanId, getEntryById, createEntry, removeEntry };
+export { getEntriesByPlanId, getEntryByRecipeId, createEntry, removeEntry };
