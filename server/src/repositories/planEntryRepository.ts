@@ -2,7 +2,7 @@ import { db } from '../prisma/db';
 
 type PlanEntryColumn = Parameters<typeof db.orm.public.PlanEntry.select>[number];
 
-const returnRows = ["id", "mealPlanId", "recipeId", "dayOfWeek"] as const satisfies readonly PlanEntryColumn[];
+const returnRows = ["mealPlanId", "recipeId", "dayOfWeek"] as const satisfies readonly PlanEntryColumn[];
 
 const getEntriesByPlanId = async (planId: number) => {
     const entry = db.orm.public.PlanEntry

@@ -23,7 +23,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'63a58d089fb08ff812379a541978d4794d84910c30fdf7b2aa4cda9c0aafaf2c'>;
+  StorageHashBase<'90c493261c5d9c48e8baee0743f241cbd52ad1ea7eb1276a646de507540aa9aa'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
@@ -321,7 +321,6 @@ export namespace Models {
   };
   export type public_PlanEntry = {
     dayOfWeek: FieldOutputTypes['public']['PlanEntry']['dayOfWeek'];
-    id: FieldOutputTypes['public']['PlanEntry']['id'];
     mealPlanId: FieldOutputTypes['public']['PlanEntry']['mealPlanId'];
     recipeId: FieldOutputTypes['public']['PlanEntry']['recipeId'];
     mealPlan: public_MealPlan;
@@ -445,16 +444,6 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
-                readonly id: {
-                  readonly dataType: 'pg/int4';
-                  readonly codecId: 'pg/int4@1';
-                  readonly nullable: false;
-                  readonly default: {
-                    readonly kind: 'function';
-                    readonly expression: 'autoincrement()';
-                  };
-                  readonly many: false;
-                };
                 readonly meal_plan_id: {
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
@@ -468,7 +457,7 @@ type ContractBase = Omit<
                   readonly many: false;
                 };
               };
-              primaryKey: { readonly columns: readonly ['id'] };
+              primaryKey: { readonly columns: readonly ['meal_plan_id', 'recipe_id'] };
               uniques: readonly [{ readonly columns: readonly ['meal_plan_id', 'recipe_id'] }];
               indexes: readonly [
                 {
@@ -749,10 +738,6 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
-              readonly id: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
-              };
               readonly mealPlanId: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
@@ -793,7 +778,6 @@ type ContractBase = Omit<
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly dayOfWeek: { readonly column: 'day_of_week' };
-                readonly id: { readonly column: 'id' };
                 readonly mealPlanId: { readonly column: 'meal_plan_id' };
                 readonly recipeId: { readonly column: 'recipe_id' };
               };
