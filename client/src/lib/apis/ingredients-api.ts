@@ -1,5 +1,5 @@
 import { PUBLIC_API_URL } from '$app/env/public';
-import type { Ingredient } from '#lib/types.ts';
+import type { Ingredient, NewIngredient } from '#lib/types.ts';
 
 const getIngredients = async () => {
     const response = await fetch(`${PUBLIC_API_URL}/ingredients`);
@@ -19,7 +19,7 @@ const getIngredient = async (id: number) => {
     return data;
 }
 
-const createIngredient = async (ingredient: Ingredient) => {
+const createIngredient = async (ingredient: NewIngredient) => {
     const response = await fetch(`${PUBLIC_API_URL}/ingredients`, {
         method: 'POST',
         headers: {

@@ -4,6 +4,8 @@ export type Ingredient = {
     category: string;
 };
 
+export type NewIngredient = Omit<Ingredient, 'id'>;
+
 export type Recipe = {
     id: number;
     name: string;

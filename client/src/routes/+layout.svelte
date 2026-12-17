@@ -8,12 +8,13 @@
 	let { children }: LayoutProps = $props();
 </script>
 
-<Header />
+
 <svelte:head>
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
 <main class="flex flex-col min-h-screen">
+	<Header />
 	<div class="grow container mx-auto p-4">
 		{@render children()}
 	</div>

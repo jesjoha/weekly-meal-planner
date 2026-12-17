@@ -1,5 +1,5 @@
 import * as ingredientsApi from '#lib/apis/ingredients-api.ts';
-import type { Ingredient } from '#lib/types.ts';
+import type { Ingredient, NewIngredient } from '#lib/types.ts';
 
 let ingredientState = $state(<Ingredient[]>[]);
 
@@ -8,7 +8,7 @@ const useIngredientState = () => {
         get ingredients() {
             return ingredientState;
         },
-        add: async (ingredient: Ingredient) => {
+        add: async (ingredient: NewIngredient) => {
             
             const newIngredient = await ingredientsApi.createIngredient(ingredient);
             ingredientState.push(newIngredient);

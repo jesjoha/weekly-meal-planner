@@ -8,8 +8,8 @@
 </script>
 
 
-<AppBar>
-    <AppBar.Toolbar class="toolbar">
+<AppBar class="toolbar">
+    <AppBar.Toolbar class="grid-cols-[1fr_auto_1fr]">
         <AppBar.Lead>
             <button type="button" class="btn-icon btn-icon-lg hover:preset-tonal">
                 <Menu />
