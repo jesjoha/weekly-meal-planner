@@ -31,7 +31,14 @@ const useIngredientState = () => {
             
             await ingredientsApi.removeIngredient(id);
             ingredientState = ingredientState.filter(ingredient => ingredient.id !== id);
+        },
+        update: async (id: number, ingredient: NewIngredient) => {
             
+            const updatedIngredient = await ingredientsApi.updateIngredient(id, ingredient);
+            const index = ingredientState.findIndex(ing => ing.id === id);
+            if (index !== -1) {
+                ingredientState[index] = updatedIngredient;
+            }
         }
     };
 }

@@ -45,4 +45,19 @@ const removeIngredient = async (id: number) => {
     return data;
 }
 
-export { getIngredients, getIngredient, createIngredient, removeIngredient };
+const updateIngredient = async (id: number, ingredient: NewIngredient) => {
+    const response = await fetch(`${PUBLIC_API_URL}/ingredients/${id}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(ingredient)
+    });
+    if (!response.ok) {
+        throw new Error(`Failed to update ingredient with id ${id}`);
+    }
+    const data = await response.json();
+    return data;
+}
+
+export { getIngredients, getIngredient, createIngredient, removeIngredient, updateIngredient };

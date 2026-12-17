@@ -3,6 +3,6 @@
 
 </script>
 <div class="ingredient-card">
-    <h3>{ingredient.name}</h3>
+    <h3><a href="/ingredients/{ingredient.id}">{ingredient.name}</a></h3>
     <p>Category: {ingredient.category}</p>
 </div>
