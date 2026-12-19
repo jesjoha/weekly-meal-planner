@@ -23,8 +23,8 @@ const updateIngredient = async (c: Context) => {
     const id = Number(c.req.param('id'));
     const data = await c.req.json();
 
-    if (!data.name || !data.category) {
-        return c.json({ error: 'Name and category are required' }, 400);
+    if (!data.name) {
+        return c.json({ error: 'Name is required' }, 400);
     }
     
     const ingredient = await ingredientService.updateIngredient(id, data.name, data.category);

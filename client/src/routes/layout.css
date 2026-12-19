@@ -15,7 +15,6 @@ h1 {
 h2 {
   @apply text-2xl font-semibold;
   @apply mb-4;
-  @apply text-gray-950;
 }
 
 h3 {
@@ -25,6 +24,10 @@ h3 {
 main {
   @apply flex flex-col items-center justify-center;
   @apply bg-gray-400;
+}
+
+.planner-button {
+  @apply shadow bg-primary-900 hover:bg-secondary-900 text-white font-bold py-2 px-4 rounded;
 }
 
 .my-card {

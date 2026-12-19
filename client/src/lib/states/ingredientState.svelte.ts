@@ -39,6 +39,7 @@ const useIngredientState = () => {
             if (index !== -1) {
                 ingredientState[index] = updatedIngredient;
             }
+            return updatedIngredient;
         }
     };
 }
