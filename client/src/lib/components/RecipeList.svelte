@@ -13,7 +13,9 @@
     <ul>
         {#each recipeState.recipes as recipe}
             <li>
-                <RecipeItem {recipe} />
+                <a href="/recipes/{recipe.id}">
+                    <RecipeItem {recipe} />
+                </a>
             </li>
         {/each}
     </ul>

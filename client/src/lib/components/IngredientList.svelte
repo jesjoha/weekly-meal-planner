@@ -17,7 +17,7 @@ $effect(() => {
     <ul>
         {#each ingredientState.ingredients as ingredient}
             <li>
-                <IngredientItem {ingredient} />
+                <a href="/ingredients/{ingredient.id}"><IngredientItem {ingredient} /></a>
             </li>
         {/each}
     </ul>

@@ -1,5 +1,5 @@
 import * as recipesApi from '#lib/apis/recipes-api.ts';
-import type { Recipe } from '#lib/types.ts';
+import type { NewRecipe, Recipe } from '#lib/types.ts';
 
 let recipeState = $state(<Recipe[]>[]);
 
@@ -8,7 +8,7 @@ const useRecipeState = () => {
         get recipes() {
             return recipeState;
         },
-        add: async (recipe: Recipe) => {
+        add: async (recipe: NewRecipe) => {
             
             const newRecipe = await recipesApi.createRecipe(recipe);
             recipeState.push(newRecipe);

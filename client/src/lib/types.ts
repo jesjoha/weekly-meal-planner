@@ -13,3 +13,5 @@ export type Recipe = {
     defaultServings: number;
     prepMinutes: number;
 };
+
+export type NewRecipe = Omit<Recipe, 'id'>;
