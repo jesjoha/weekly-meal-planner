@@ -1,15 +1,14 @@
 <script lang="ts">
     import { useIngredientState } from "#lib/states/ingredientState.svelte.ts";
-    import type { Ingredient } from "#lib/types.ts";
+    import type { Ingredient, NewIngredient } from "#lib/types.ts";
     import IngredientItem from "#lib/components/IngredientItem.svelte";
-    import IngredientUpdateForm from "#lib/components/IngredientUpdateForm.svelte";
+    import IngredientForm from "#lib/components/IngredientForm.svelte";
     import { updated } from "$app/state";
 
     const ingredientState = useIngredientState();
     let { data } = $props();
 
     let ingredient = $state<Ingredient | undefined>();
-
 
     const getIngredient = async () => {
         if (isNaN(Number(data.id))) {
@@ -18,11 +17,14 @@
         ingredient = await ingredientState.getOne(Number(data.id));
     }
 
-    
-
     $effect(() => {
         getIngredient();
     });
+
+    const handleSubmit = async (values: NewIngredient) => {
+        ingredient = await ingredientState.update(Number(data.id), values);
+        
+    }
 </script>
 
 {#if ingredient}
@@ -30,7 +32,7 @@
   <IngredientItem {ingredient} />
   
   <h2>Edit ingredient:</h2>
-  <IngredientUpdateForm {ingredient} onUpdated={(updated) => (ingredient = updated)} />
+  <IngredientForm initial={ingredient} submitLabel="Update" onSubmit={handleSubmit}/>
   
 {:else}
   <h3>No ingredient with that id..</h3>
