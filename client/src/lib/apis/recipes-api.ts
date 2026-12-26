@@ -37,6 +37,21 @@ const createRecipe = async (recipe: NewRecipe) => {
     return data;
 }
 
+const updateRecipe = async (id: number, recipe: NewRecipe) => {
+    const response = await fetch(`${PUBLIC_API_URL}/recipes/${id}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(recipe)
+    });
+    if (!response.ok) {
+        throw new Error(`Failed to update recipe with id ${id}`);
+    }
+    const data = await response.json();
+    return data;
+}
+
 const removeRecipe = async (id: number) => {
     const response = await fetch(`${PUBLIC_API_URL}/recipes/${id}`, {
         method: 'DELETE'
@@ -48,4 +63,4 @@ const removeRecipe = async (id: number) => {
     return data;
 }
 
-export { getRecipes, getRecipe, createRecipe, removeRecipe };
+export { getRecipes, getRecipe, createRecipe, updateRecipe, removeRecipe };

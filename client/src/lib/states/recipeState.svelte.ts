@@ -27,6 +27,15 @@ const useRecipeState = () => {
             return recipe;
             
         },
+        update: async (id: number, recipe: NewRecipe) => {
+            
+            const updatedRecipe = await recipesApi.updateRecipe(id, recipe);
+            const index = recipeState.findIndex(r => r.id === id);
+            if (index !== -1) {
+                recipeState[index] = updatedRecipe;
+            }
+            return updatedRecipe;  
+        },
         remove: async (id: number) => {
             
             await recipesApi.removeRecipe(id);

@@ -1,6 +1,5 @@
 <script lang="ts">
-    import { useIngredientState } from "#lib/states/ingredientState.svelte.ts";
-    import type { Ingredient, NewIngredient } from "#lib/types.ts";
+    import type { NewIngredient } from "#lib/types.ts";
 
     let { 
       initial,

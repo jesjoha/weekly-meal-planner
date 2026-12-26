@@ -1,7 +1,8 @@
 <script lang="ts">
+    import RecipeForm from "#lib/components/RecipeForm.svelte";
     import RecipeItem from "#lib/components/RecipeItem.svelte";
     import { useRecipeState } from "#lib/states/recipeState.svelte.ts";
-    import type { Recipe } from "#lib/types.ts";
+    import type { NewRecipe, Recipe } from "#lib/types.ts";
 
     const recipeState = useRecipeState();
 
@@ -21,6 +22,10 @@
         }
     };
 
+    const handleSubmit = async (values: NewRecipe) => {
+        recipe = await recipeState.update(Number(data.id), values);
+    }
+
     $effect(() => {
         errormsg = "";
         getRecipe();
@@ -30,6 +35,8 @@
 <h1>Recipe</h1>
 {#if recipe}
     <RecipeItem {recipe} />
+    <h2>Edit recipe:</h2>
+    <RecipeForm initial={recipe} submitLabel="Update" onSubmit={handleSubmit} />
 {:else}
     <p>{errormsg}</p>
 {/if}
