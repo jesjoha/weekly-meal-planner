@@ -38,6 +38,7 @@ api.get('/users', userController.getAllUsers)
 api.get('/recipes', recipeController.getAllRecipes)
 api.get('/recipes/:id', recipeController.getRecipeById)
 api.post('/recipes', recipeController.createRecipe)
+api.put('/recipes/:id', recipeController.updateRecipe)
 api.delete('/recipes/:id', recipeController.removeRecipe)
 
 /**

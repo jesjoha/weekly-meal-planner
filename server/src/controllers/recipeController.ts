@@ -30,6 +30,25 @@ const createRecipe = async (c: Context) => {
     }
 }
 
+const updateRecipe = async (c: Context) => {
+    const id = Number(c.req.param('id'));
+    const data = await c.req.json();
+
+    if (!data.name) {
+        return c.json({ message: 'Name is required' }, 400);
+    }
+    try {
+        const recipe = await recipeService.updateRecipe(id, data.name, data.instructions, data.defaultServings, data.prepMinutes);
+        if (recipe) {
+            return c.json(recipe);
+        } else {
+            return c.json({ message: 'Recipe not found' }, 404);
+        }
+    } catch (error) {
+        return c.json({ message: 'Error updating recipe' }, 500);
+    }
+}
+
 const removeRecipe = async (c: Context) => {
     const id = Number(c.req.param('id'));
     const recipe = await recipeService.removeRecipe(id);
@@ -40,4 +59,4 @@ const removeRecipe = async (c: Context) => {
     }
 }
 
-export { getAllRecipes, getRecipeById, createRecipe, removeRecipe };
+export { getAllRecipes, getRecipeById, createRecipe, updateRecipe, removeRecipe };
